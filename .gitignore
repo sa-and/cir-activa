@@ -22,6 +22,7 @@ evaluations/pseudo_input_plots/
 # Local tooling
 .claude/
 .mcp.json
+publish.sh
 *.swp
 # Byte-compiled / optimized / DLL files
 __pycache__/

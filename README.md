@@ -13,12 +13,36 @@ This README follows the pipeline in order: calibrate → generate → train → 
 
 ## Setup
 
+Everything in this repository runs in a single environment (Python 3.12, JAX on CUDA 12):
+
 ```bash
+conda create -n TS python=3.12
 conda activate TS
+pip install -r requirements.txt
 ```
 
-Key dependencies: `jax`, `flax`, `optax`, `distrax`, `jax_dataloader`, `tyro`, `wandb`,
-`joblib`, `CausalPlayground`, `networkx`.
+`requirements.txt` pins the versions the paper's results were produced with. On a CPU-only
+machine, swap the `jax[cuda12]` line for plain `jax` — everything runs, just slowly.
+
+Check the install:
+
+```bash
+python3 -c "import jax; print(jax.__version__, jax.devices())"
+```
+
+On a cluster the CUDA runtime comes from modules rather than pip, and the `launch_*.sh`
+scripts load them before activating the environment, e.g.
+
+```bash
+module load cuDNN/cuda12.6/9.8.0.87 cuda12.6/toolkit/12.6 nvhpc-byo-compiler/24.11
+```
+
+Training logs to Weights & Biases, so run `wandb login` once (or set `WANDB_MODE=offline`).
+
+**Baseline environments.** The two learned baselines are PyTorch code from a separate
+repository and need their own environments, named `amort` (ACTIVA) and `mace_tnp`
+(MACE-TNP) in the launch scripts — see [Baselines](#4-baselines). Nothing in
+`requirements.txt` is needed for them, and they are not needed for anything else.
 
 All long-running steps are SLURM jobs; each `launch_*.sh` wraps the corresponding Python
 entry point with the right allocation and module loads. Paths inside them are absolute and

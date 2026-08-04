@@ -1,0 +1,23 @@
+# Versions of the environment the paper's results were produced with (Python 3.12).
+# For CPU-only use, replace the jax line with `jax==0.6.2`.
+
+jax[cuda12]==0.6.2
+flax==0.10.6
+optax==0.2.5
+distrax==0.1.5
+tensorflow-probability==0.25.0
+jax-dataloader==0.1.3
+
+numpy==2.3.1
+scipy==1.16.0
+pandas==2.3.0
+scikit-learn==1.9.0
+networkx==3.5
+matplotlib==3.10.3
+
+causal-playground==0.1.2
+joblib==1.5.1
+dill==0.4.0
+tyro==0.9.24
+wandb==0.20.1
+tqdm==4.67.1
